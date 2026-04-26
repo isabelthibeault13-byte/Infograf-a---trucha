@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía FAO — Cultivo Sostenible de Trucha Arcoíris</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --principal: #005F73;
+            --secundario: #0A9396;
+            --acento: #94D2BD;
+            --fondo: #F0F7F4;
+            --blanco: #FFFFFF;
+            --texto: #1A2E35;
+            --texto-claro: #4A6670;
+            --sombra: rgba(0, 95, 115, 0.12);
+            --sombra-hover: rgba(0, 95, 115, 0.25);
+            --radio: 16px;
+            --transicion: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--principal) 0%, var(--secundario) 100%);
+            color: var(--blanco);
+            padding: 3rem 1.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(148, 210, 189, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(148, 210, 189, 0.1) 0%, transparent 50%);
+            animation: headerGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes headerGlow {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(3%, -3%); }
+        }
+
+        header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.6rem, 5vw, 2.8rem);
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        header .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: clamp(0.8rem, 2.5vw, 1.05rem);
+            color: var(--acento);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+
+        header .description {
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: clamp(0.9rem, 2vw, 1.05rem);
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.7;
+        }
+
+        .progress-bar {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .progress-bar span {
+            display: block;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.25);
+            transition: background 0.6s ease;
+        }
+
+        .progress-bar span:nth-child(1) { width: 60px; }
+        .progress-bar span:nth-child(2) { width: 40px; }
+        .progress-bar span:nth-child(3) { width: 80px; }
+        .progress-bar span:nth-child(4) { width: 30px; }
+        .progress-bar span:nth-child(5) { width: 50px; }
+        .progress-bar span:nth-child(6) { width: 70px; }
+        .progress-bar span:nth-child(7) { width: 45px; }
+        .progress-bar span:nth-child(8) { width: 55px; }
+
+        .progress-bar span.active {
+            background: var(--acento);
+        }
+
+        .wave {
+            display: block;
+            width: 100%;
+            height: 40px;
+            margin-top: -1px;
+        }
+
+        .wave path {
+            fill: var(--fondo);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem 3rem;
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 0 auto 2rem;
+            padding: 0.65rem 1.6rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--principal);
+            background: var(--blanco);
+            border: 2px solid var(--secundario);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transicion);
+            letter-spacing: 0.03em;
+        }
+
+        .reset-btn:hover,
+        .reset-btn:focus-visible {
+            background: var(--secundario);
+            color: var(--blanco);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--sombra-hover);
+        }
+
+        .reset-btn:focus-visible {
+            outline: 3px solid var(--acento);
+            outline-offset: 3px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 480px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: var(--radio);
+            border: 2px solid transparent;
+            border-left: 5px solid var(--principal);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: var(--transicion);
+            box-shadow: 0 2px 12px var(--sombra);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 147, 150, 0.03) 0%, transparent 100%);
+            pointer-events: none;
+            transition: var(--transicion);
+        }
+
+        .card:hover,
+        .card:focus-visible {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 32px var(--sombra-hover);
+            border-color: var(--secundario);
+        }
+
+        .card:focus-visible {
+            outline: 3px solid var(--acento);
+            outline-offset: 2px;
+        }
+
+        .card.expanded {
+            border-color: var(--secundario);
+            border-left-color: var(--secundario);
+            background: linear-gradient(180deg, var(--blanco) 0%, rgba(10, 147, 150, 0.04) 100%);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 0.75rem;
+            line-height: 1;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .card-stat {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            color: var(--principal);
+            line-height: 1.1;
+            margin-bottom: 0.3rem;
+            transition: color var(--transicion);
+        }
+
+        .card:hover .card-stat,
+        .card.expanded .card-stat {
+            color: var(--secundario);
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--texto);
+            margin-bottom: 0.6rem;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--texto-claro);
+            line-height: 1.65;
+        }
+
+        .card-hint {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 0.85rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--secundario);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: var(--transicion);
+        }
+
+        .card-hint svg {
+            width: 14px;
+            height: 14px;
+            transition: transform var(--transicion);
+            fill: none;
+            stroke: var(--secundario);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card.expanded .card-hint svg {
+            transform: rotate(180deg);
+        }
+
+        .card-extra {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        margin-top 0.3s ease,
+                        opacity 0.4s ease;
+            opacity: 0;
+            margin-top: 0;
+        }
+
+        .card.expanded .card-extra {
+            max-height: 300px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+        .card-extra-inner {
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--acento);
+            font-size: 0.85rem;
+            color: var(--texto-claro);
+            line-height: 1.7;
+        }
+
+        .card-extra-inner strong {
+            color: var(--principal);
+        }
+
+        .card.hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .card:nth-child(1).visible { transition-delay: 0.05s; }
+        .card:nth-child(2).visible { transition-delay: 0.12s; }
+        .card:nth-child(3).visible { transition-delay: 0.19s; }
+        .card:nth-child(4).visible { transition-delay: 0.26s; }
+        .card:nth-child(5).visible { transition-delay: 0.33s; }
+        .card:nth-child(6).visible { transition-delay: 0.40s; }
+        .card:nth-child(7).visible { transition-delay: 0.47s; }
+        .card:nth-child(8).visible { transition-delay: 0.54s; }
+
+        footer {
+            background: var(--principal);
+            color: rgba(255, 255, 255, 0.85);
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        footer .citation {
+            font-size: 0.85rem;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto 1rem;
+            font-style: italic;
+        }
+
+        footer .citation strong {
+            font-style: normal;
+            color: var(--acento);
+        }
+
+        footer .credit {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--acento);
+            letter-spacing: 0.05em;
+        }
+
+        footer .credit::before {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--acento);
+            margin: 0 auto 0.75rem;
+            border-radius: 1px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .card.hidden {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (min-width: 768px) {
+            header {
+                padding: 4rem 2rem 2.5rem;
+            }
+            main {
+                padding: 3rem 2rem 4rem;
+            }
+            .card {
+                padding: 1.75rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .card {
+                padding: 1.5rem 1.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Guía FAO — Cultivo Sostenible de Trucha Arcoíris</h1>
+        <p class="subtitle">Pequeña Escala · Guatemala · Estándares Internacionales</p>
+        <p class="description">Esta infografía sintetiza los datos clave de la Guía Práctica de la FAO para el cultivo a pequeña escala de trucha arcoíris (<em>Oncorhynchus mykiss</em>) en Guatemala, abarcando gestión del agua, alimentación, control de enfermedades y cosecha.</p>
+        <div class="progress-bar" aria-hidden="true">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,20 C150,40 350,0 600,20 C850,40 1050,0 1200,20 L1200,40 L0,40 Z"/>
+    </svg>
+
+    <main>
+        <button class="reset-btn" id="resetBtn" aria-label="Colapsar todas las tarjetas">Colapsar todo</button>
+
+        <section class="cards-grid" aria-label="Datos estadísticos del cultivo de trucha arcoíris">
+
+            <article class="card hidden" tabindex="0" role="button" aria-expanded="false" aria-label="Ahorro de Agua: 95 a 99 por ciento">
+                <span class="card-icon" aria-hidden="true">💧</span>
+                <p class="card-stat">95–99%</p>
+                <h2 class="card-title">Ahorro de Agua (RAS)</h2>
+                <p class="card-desc">Los sistemas de recirculación (RAS) reducen el consumo hídrico hasta en un 99% comparado con sistemas de flujo continuo.</p>
+                <div class="card-hint" aria-hidden="true">
+                    <span>Ver más</span>
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="card-extra" aria-hidden="true">
+                    <div class="card-extra-inner">
+                        <strong>¿Cómo funciona?</strong> Los RAS filtran y reutilizan el agua mediante biofiltros que transforman el amoníaco tóxico en nitrato menos dañino. Esto permite criar truchas en zonas con escasez hídrica, reduciendo la huella ambiental y los costos operativos del cultivo.
+                    </div>
+                </div>
+            </article>
+
+            <article class="card hidden" tabindex="0" role="button" aria-expanded="false" aria-label="Temperatura Óptima: 8 a 18 grados Celsius">
+                <span class="card-icon" aria-hidden="true">🌡️</span>
+                <p class="card-stat">8°C–18°C</p>
+                <h2 class="card-title">Temperatura Óptima</h2>
+                <p class="card-desc">Rango ideal para la supervivencia y crecimiento de la trucha arcoíris. Fuera de este rango, el metabolismo se altera significativamente.</p>
+                <div class="card-hint" aria-hidden="true">
+                    <span>Ver más</span>
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="card-extra" aria-hidden="true">
+                    <div class="card-extra-inner">
+                        <strong>¿Por qué es crítico?</strong> Por debajo de 8°C el crecimiento se detiene y la alimentación debe reducirse. Por encima de 18°C aumenta el estrés oxidativo, bajan los niveles de oxígeno disuelto y se incrementa la susceptibilidad a enfermedades. Guatemala ofrece zonas de altitud con estas condiciones de forma natural.
+                    </div>
+                </div>
+            </article>
+
+            <article class="card hidden" tabindex="0" role="button" aria-expanded="false" aria-label="Alimentación Diaria Inicial: 10 por ciento">
+                <span class="card-icon" aria-hidden="true">🍽️</span>
+                <p class="card-stat">10%</p>
+                <h2 class="card-title">Alimentación Diaria Inicial</h2>
+                <p class="card-desc">Los alevines reciben alimento equivalente al 10% de su peso corporal por día durante la primera fase de crecimiento.</p>
+                <div class="card-hint" aria-hidden="true">
+                    <span>Ver más</span>
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="card-extra" aria-hidden="true">
+                    <div class="card-extra-inner">
+                        <strong>Ajuste progresivo:</strong> La tasa se reduce gradualmente al 5–3% a medida que los peces crecen. Se recomienda alimentar en frecuencias de 4 a 6 veces por día para alevines y 2 a 3 veces para juveniles. El alimento debe contener mínimo 40–45% de proteína en las primeras etapas.
+                    </div>
+                </div>
+            </article>
+
+            <article class="card hidden" tabindex="0" role="button" aria-expanded="false" aria-label="Talla de Traslado: 8 a 10 centímetros">
+                <span class="card-icon" aria-hidden="true">📏</span>
+                <p class="card-stat">8–10 cm</p>
+                <h2 class="card-title">Talla de Traslado</h2>
+                <p class="card-desc">Cuando los alevines alcanzan 8–10 cm son trasladados a instalaciones de engorde con menor densidad.</p>
+                <div class="card-hint" aria-hidden="true">
+                    <span>Ver más</span>
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="card-extra" aria-hidden="true">
+                    <div class="card-extra-inner">
+                        <strong>Proceso de traslado:</strong> Antes del traslado se debe ayunar a los peces 12–24 horas para reducir estrés y contaminación del agua. La manipulación debe ser rápida y con redes apropiadas. La densidad en la fase de engorde se reduce a 10–15 kg/m³ para garantizar un crecimiento óptimo.
+                    </div>
+                </div>
+            </article>
+
+            <article class="card hidden" tabindex="0" role="button" aria-expanded="false" aria-label="Índice de Conversión Alimenticia: 0.8 a 1">
+                <span class="card-icon" aria-hidden="true">⚖️</span>
+                <p class="card-stat">0.8 : 1</p>
+                <h2 class="card-title">Índice de Conversión Alimenticia</h2>
+                <p class="card-desc">El FCR óptimo es 0.8:1 bajo condiciones ideales, lo que indica alta eficiencia en la conversión de alimento a biomasa.</p>
+                <div class="card-hint" aria-hidden="true">
+                    <span>Ver más</span>
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="card-extra" aria-hidden="true">
+                    <div class="card-extra-inner">
+                        <strong>¿Qué significa?</strong> Por cada 0.8 kg de alimento suministrado se obtiene 1 kg de trucha. En condiciones reales de pequeña escala el FCR suele oscilar entre 1.2:1 y 1.5:1. Factores como la calidad del alimento, la temperatura del agua y la frecuencia de alimentación afectan directamente este indicador.
+                    </div>
+                </div>
+            </article>
+
+            <article class="card hidden" tabindex="0" role="button" aria-expanded="false" aria-label="Tiempo a Talla Comercial: 8 a 18 meses">
+                <span class="card-icon" aria-hidden="true">📅</span>
+                <p class="card-stat">8–18 meses</p>
+                <h2 class="card-title">Tiempo a Talla Comercial</h2>
+                <p class="card-desc">La trucha arcoíris (<em>Oncorhynchus mykiss</em>) alcanza talla comercial entre 8 y 18 meses dependiendo de las condiciones.</p>
+                <div class="card-hint" aria-hidden="true">
+                    <span>Ver más</span>
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="card-extra" aria-hidden="true">
+                    <div class="card-extra-inner">
+                        <strong>Talla comercial:</strong> En Guatemala, la talla de mercado es de 250–350 g (25–30 cm de longitud total). Los 8 meses corresponden a condiciones ideales de temperatura y alimentación; los 18 meses reflejan ciclos con limitaciones estacionales. La cosecha escalonada permite ingresos continuos al productor.
+                    </div>
+                </div>
+            </article>
+
+            <article class="card hidden" tabindex="0" role="button" aria-expanded="false" aria-label="Escala de Producción: 4, 8 o más de 20 estanques">
+                <span class="card-icon" aria-hidden="true">🏭</span>
+                <p class="card-stat">4 / 8 / 20+</p>
+                <h2 class="card-title">Escala de Producción</h2>
+                <p class="card-desc">Familiar Básica: 4 estanques. Familiar Mejorada: 8 estanques. Pequeña Empresa: 20+ estanques.</p>
+                <div class="card-hint" aria-hidden="true">
+                    <span>Ver más</span>
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="card-extra" aria-hidden="true">
+                    <div class="card-extra-inner">
+                        <strong>Detalle por escala:</strong> La <strong>Familiar Básica</strong> (4 estanques de 20–40 m²) produce para autoconsumo y venta local. La <strong>Familiar Mejorada</strong> (8 estanques) incorpora ciclo completo de alevinaje. La <strong>Pequeña Empresa</strong> (20+ estanques) requiere infraestructura de oxigenación, almacenamiento de alimento y acceso a mercados formales.
+                    </div>
+                </div>
+            </article>
+
+            <article class="card hidden" tabindex="0" role="button" aria-expanded="false" aria-label="Enfermedades Comunes: 4 tipos">
+                <span class="card-icon" aria-hidden="true">🦠</span>
+                <p class="card-stat">4 tipos</p>
+                <h2 class="card-title">Enfermedades Comunes</h2>
+                <p class="card-desc">Las truchas son susceptibles a Furunculosis, Columnaris, Ichthyophthirius (Ich) y Bacterial Kidney Disease.</p>
+                <div class="card-hint" aria-hidden="true">
+                    <span>Ver más</span>
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="card-extra" aria-hidden="true">
+                    <div class="card-extra-inner">
+                        <strong>Prevención clave:</strong> La <strong>Furunculosis</strong> causa úlceras y mortalidad alta; se previene con densidades adecuadas. El <strong>Columnaris</strong> aparece con estrés por mal manejo. El <strong>Ich</strong> es un parásito visible como puntos blancos, tratable con sal. La <strong>BKD</strong> es crónica y requiere bioseguridad estricta. El manejo preventivo es más efectivo y económico que el tratamiento.
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <footer>
+        <p class="citation">
+            <strong>FAO.</strong> (2019). <em>Guía práctica para el cultivo a pequeña escala de trucha arcoíris (Oncorhynchus mykiss) en Guatemala.</em> Organización de las Naciones Unidas para la Alimentación y la Agricultura, Ciudad de Guatemala.
+        </p>
+        <p class="credit">Diseñado por: Isabel Thibeault Gutarra</p>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            var cards = document.querySelectorAll('.card');
+            var resetBtn = document.getElementById('resetBtn');
+            var progressBars = document.querySelectorAll('.progress-bar span');
+
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        entry.target.classList.remove('hidden');
+
+                        var index = Array.prototype.indexOf.call(cards, entry.target);
+                        if (index >= 0 && progressBars[index]) {
+                            progressBars[index].classList.add('active');
+                        }
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            cards.forEach(function (card) {
+                observer.observe(card);
+
+                function toggleCard() {
+                    var isExpanded = card.classList.contains('expanded');
+
+                    cards.forEach(function (otherCard) {
+                        otherCard.classList.remove('expanded');
+                        otherCard.setAttribute('aria-expanded', 'false');
+                        var extra = otherCard.querySelector('.card-extra');
+                        if (extra) extra.setAttribute('aria-hidden', 'true');
+                    });
+
+                    if (!isExpanded) {
+                        card.classList.add('expanded');
+                        card.setAttribute('aria-expanded', 'true');
+                        var extra = card.querySelector('.card-extra');
+                        if (extra) extra.setAttribute('aria-hidden', 'false');
+                    }
+                }
+
+                card.addEventListener('click', toggleCard);
+                card.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleCard();
+                    }
+                });
+            });
+
+            resetBtn.addEventListener('click', function () {
+                cards.forEach(function (card) {
+                    card.classList.remove('expanded');
+                    card.setAttribute('aria-expanded', 'false');
+                    var extra = card.querySelector('.card-extra');
+                    if (extra) extra.setAttribute('aria-hidden', 'true');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
